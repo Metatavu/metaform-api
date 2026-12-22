@@ -140,7 +140,9 @@ class PermissionController {
             reply = reply
         )
 
-        for (scope in AuthorizationScope.values()) {
+        // Keycloak rejects permissions whose scope is not associated with the resource, so only
+        // the scopes assigned to reply resources may be used here
+        for (scope in REPLY_SCOPES) {
             val groupIds = groupMemberPermissions.filter { it.scope == scope }.map { it.memberGroupId }
             val policyNames = groupIds.map(this::getGroupPolicyName)
 
